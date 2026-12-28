@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Опрос посетителей | ЛицензияЛаб</title><meta name="description" content="Опрос из трёх вопросов с локальным сохранением ответов.">
+<meta name="theme-color" content="#10273b"><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/styles.css"><script defer src="../assets/analytics-config.js"></script><script defer src="../assets/shop.js"></script></head>
+<body data-root="../"><a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="demo-banner">УЧЕБНЫЙ ПРОТОТИП · ЦЕНЫ УСЛОВНЫЕ · РЕАЛЬНАЯ ОПЛАТА И ВЫДАЧА ЛИЦЕНЗИЙ ОТКЛЮЧЕНЫ</div>
+<header class="site-header"><div class="container nav"><a class="brand" href="../index.html"><span class="brand-mark">✦</span>ЛицензияЛаб</a>
+<nav class="nav-links" aria-label="Основная навигация"><a href="../catalog/">Каталог</a><a href="../dashboard/">Панель</a><a href="../survey/">Опрос</a><a href="../about/">О магазине</a><a href="../contacts/">Контакты</a></nav>
+<a class="cart-link" href="../cart/">Корзина <span class="cart-counter" data-cart-count="">0</span></a></div></header>
+<main id="main">
+<section class="page-top"><div class="container page-heading"><div class="breadcrumbs"><a href="../index.html">Главная</a> / Опрос</div>
+<div class="section-label">Обратная связь</div><h1>Опрос посетителей</h1><p>Помогите оценить удобство учебной витрины. В форме три вопроса; ответы сохраняются локально в браузере.</p></div></section>
+<section class="section"><div class="container">
+<form class="survey-form" id="visitor-survey">
+<div class="notice">Ответы сохраняются только в localStorage этого браузера на данном устройстве. На сервер они не отправляются.</div>
+<div class="survey-question"><label class="qtitle">1. Насколько понятна структура каталога?</label>
+<label class="choice"><input type="radio" name="catalog" value="Очень понятна" required> Очень понятна</label>
+<label class="choice"><input type="radio" name="catalog" value="В целом понятна"> В целом понятна</label>
+<label class="choice"><input type="radio" name="catalog" value="Нужны улучшения"> Нужны улучшения</label></div>
+<div class="survey-question"><label class="qtitle">2. Какая информация о лицензии для вас наиболее важна?</label>
+<label class="choice"><input type="radio" name="info" value="Совместимость и устройства" required> Совместимость и количество устройств</label>
+<label class="choice"><input type="radio" name="info" value="Срок действия и активация"> Срок действия и активация</label>
+<label class="choice"><input type="radio" name="info" value="Цена и состав функций"> Цена и состав функций</label></div>
+<div class="survey-question"><label class="qtitle">3. Насколько вероятно, что вы воспользовались бы таким магазином?</label>
+<label class="choice"><input type="radio" name="intent" value="Вероятно" required> Вероятно</label>
+<label class="choice"><input type="radio" name="intent" value="Пока не уверен(а)"> Пока не уверен(а)</label>
+<label class="choice"><input type="radio" name="intent" value="Маловероятно"> Маловероятно</label></div>
+<div class="survey-actions"><button class="btn btn-primary" type="submit">Сохранить ответы</button><button class="btn btn-outline" type="button" id="survey-export">Скачать результаты JSON</button><button class="btn btn-plain" type="button" id="survey-reset">Очистить мои ответы</button></div>
+<p id="survey-status" class="widget-result" role="status" aria-live="polite">Ответы ещё не сохранены.</p>
+</form>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid">
+<div><h3>ЛицензияЛаб</h3><p>Учебная витрина лицензионного программного обеспечения. Не является действующим магазином, офертой или официальным представителем производителей.</p></div>
+<div><h3>Покупателям</h3><a href="../catalog/">Каталог</a><a href="../delivery-payment/">Оплата и доставка</a><a href="../survey/">Опрос посетителей</a></div>
+<div><h3>Информация</h3><a href="../about/">О проекте</a><a href="../dashboard/">Информационная панель</a><a href="../social-media/">Социальные сети</a></div>
+</div><div class="footer-bottom">© 2026 ЛицензияЛаб · Учебный прототип</div></div></footer></body></html>
