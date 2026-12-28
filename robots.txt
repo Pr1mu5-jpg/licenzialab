@@ -1,3 +1,3 @@
 User-agent: *
-Disallow: /cart/
-# Перед индексацией заменить метатеги noindex и подключить sitemap.xml
+Disallow: /licenzialab/cart/
+Sitemap: https://pr1mu5-jpg.github.io/licenzialab/sitemap.xml
