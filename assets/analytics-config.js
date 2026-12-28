@@ -1,6 +1,6 @@
 /* Яндекс.Метрика: вставьте реальный числовой ID счётчика после его создания.
    Пока ID равен 0, сетевой код аналитики не загружается и данные никуда не отправляются. */
-window.LICENCELAB_METRIKA_ID = 0;
+window.LICENCELAB_METRIKA_ID = 116135144;
 (function () {
   var id = Number(window.LICENCELAB_METRIKA_ID);
   if (!Number.isSafeInteger(id) || id <= 0) return;
