@@ -12,8 +12,6 @@ function initCart(){const list=document.getElementById('cart-items');if(!list)re
 function render(){let cart=getCart();let lines=PRODUCTS.filter(p=>cart[p.id]);let total=lines.reduce((a,p)=>a+p.price*cart[p.id],0);let count=lines.reduce((a,p)=>a+cart[p.id],0);list.textContent='';for(const p of lines){let row=document.createElement('article');row.className='cart-row';row.innerHTML=`<img src="${prefix}assets/${p.id}.svg" alt="" width="78" height="60" loading="lazy"><div><h3><a href="${prefix}products/${p.id}/">${p.title}</a></h3><p>${p.terms}</p><button class="remove-button" data-remove="${p.id}" type="button">Удалить</button></div><div class="cart-price"><strong>${currency(p.price*cart[p.id])}</strong><div class="cart-actions"><button class="qty-button" data-qty="-1" data-id="${p.id}" type="button" aria-label="Уменьшить количество ${p.title}">−</button><b>${cart[p.id]}</b><button class="qty-button" data-qty="1" data-id="${p.id}" type="button" aria-label="Увеличить количество ${p.title}">+</button></div></div>`;list.appendChild(row)}list.style.display=lines.length?'':'none';empty.style.display=lines.length?'none':'';summary.style.display=lines.length?'':'none';totalEl.textContent=currency(total);countEl.textContent=count;outcome.style.display='none'}
 list.addEventListener('click',e=>{let button=e.target.closest('[data-remove], [data-qty]');if(!button)return;let id=button.dataset.remove||button.dataset.id;let cart=getCart();if(button.dataset.remove){delete cart[id]}else{cart[id]=(cart[id]||0)+Number(button.dataset.qty);if(cart[id]<=0)delete cart[id];if(cart[id]>20)cart[id]=20}saveCart(cart);render()});
 if(form)form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;outcome.style.display='block';outcome.textContent='Демо-заказ сформирован. Никакие данные не отправлены, оплата не выполнялась, лицензия не выдаётся.';track('demo_order');outcome.scrollIntoView({behavior:'smooth',block:'nearest'})});render()}
-function bootShop(){updateBadge();initCatalog();initCart()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootShop);else bootShop();
 
 
 /* Дополнительные функции творческого задания №1 */
@@ -88,5 +86,16 @@ document.addEventListener('click',e=>{
   const el=document.getElementById(b.dataset.copy);if(!el)return;
   navigator.clipboard?.writeText(el.innerText).then(()=>notify('Текст публикации скопирован')).catch(()=>notify('Скопируйте текст вручную'));
 });
-const previousBoot=bootShop;
-bootShop=function(){previousBoot();initDashboard();initSurvey()};
+function bootShop() {
+  updateBadge();
+  initCatalog();
+  initCart();
+  initDashboard();
+  initSurvey();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootShop, { once: true });
+} else {
+  bootShop();
+}
